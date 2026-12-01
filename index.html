@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fit multiline labels to a configurable sheet and preview their print-safe spacing and alignment.">
+  <title>Tool Library Shelf Label Layout</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main class="lab labels">
+  <header class="intro">
+    <div><h1>Tool Library Shelf Label Layout</h1><p>Fit multiline labels to a configurable sheet and preview their print-safe spacing and alignment.</p></div>
+    <a href="https://github.com/netcodermike/tool-library-shelf-label-layout">Project source ↗</a>
+  </header>
+  <div class="workspace">
+    <section class="panel stage" aria-labelledby="display-heading">
+      <h2 id="display-heading">Print sheet preview</h2>
+      <svg id="plot" class="plot paper" role="img" aria-label="Label sheet and print guides"></svg>
+      <dl id="stats" class="stats"></dl>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="panel settings" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Controls</h2>
+
+        <label>Paper<select id="paper"><option value="a4">A4 portrait</option><option value="letter">US Letter portrait</option><option value="landscape">A4 landscape</option></select></label>
+        <div class="fields">
+          <label>Label width (mm)<input id="width" type="number" value="86" min="18" max="245" step=".5"></label>
+          <label>Label height (mm)<input id="height" type="number" value="36" min="15" max="120" step=".5"></label>
+          <label>Side margin (mm)<input id="margin" type="number" value="12" min="3" max="40" step=".5"></label>
+          <label>Label gap (mm)<input id="gap" type="number" value="5" min="0" max="25" step=".5"></label>
+        </div>
+        <label>Alignment<select id="align"><option value="left">Left</option><option value="center">Center</option></select></label>
+        <label>Labels · one per line<textarea id="labels" rows="4" spellcheck="false">HAND TOOLS | A01 · Borrow up to 7 days
+DRILL BITS | A02 · Return the full set
+MEASURE &amp; MARK | B01 · Keep it dry
+CLAMPS | B02 · Check the pads
+SAFETY GEAR | C01 · Ask at the desk
+GARDEN TOOLS | C02 · Clean before return
+FINISHING | D01 · Brushes and rollers
+SHARED KITS | D02 · Check the inventory</textarea></label>
+        <div class="fields">
+          <label>Preview sheet<select id="sheet"></select></label>
+        </div>
+        <div class="actions"><button id="save" type="button">Download SVG sheet</button></div>
+
+      <details><summary>How it works</summary><p>Use one label per line and separate its title and additional lines with a vertical bar. The SVG is sized in millimetres. Print it at actual size and confirm your printer&#x27;s margins with a proof.</p></details>
+    </section>
+  </div>
+</main>
+</body>
+</html>
