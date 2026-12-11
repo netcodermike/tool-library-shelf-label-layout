@@ -8,6 +8,8 @@ Fit multiline labels to a configurable sheet and preview their print-safe spacin
 
 Use one label per line and separate its title and additional lines with a vertical bar. The SVG is sized in millimetres. Print it at actual size and confirm your printer's margins with a proof.
 
+Enter the number of occupied positions to skip when reusing a partially printed first sheet. Subsequent sheets start at the first position.
+
 ## Run and verify
 
 Run `python -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000/). No JavaScript dependencies or accounts are required.

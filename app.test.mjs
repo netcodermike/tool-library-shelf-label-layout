@@ -22,3 +22,11 @@ test('line parser preserves headings and rejects inputs that cannot fit the form
   assert.equal(fitText('A long title that cannot fit', 8, 4).clipped, true);
   assert.equal(fitText('SHORT', 60, 4).text, 'SHORT');
 });
+
+test('skips positions only on the first sheet', () => {
+  const geometry = {width:86,height:36,margin:12,gap:5,skip:11};
+  const pages = packLabels('a4', geometry, [['A'],['B']]).pages;
+  assert.deepEqual(pages, [[{lines:['A'],x:103,y:217}],[{lines:['B'],x:12,y:12}]]);
+  assert.throws(() => packLabels('constructor', geometry, []), RangeError);
+  assert.throws(() => packLabels('a4', {...geometry,skip:12}, []), RangeError);
+});
