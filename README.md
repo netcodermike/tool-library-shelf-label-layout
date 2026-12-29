@@ -15,3 +15,11 @@ Enter the number of occupied positions to skip when reusing a partially printed 
 Run `python -m http.server 8000` from this directory and open [localhost:8000](http://localhost:8000/). No JavaScript dependencies or accounts are required.
 
 Run `node --test` with Node.js 22 or newer to verify the model.
+
+## Label stock planner
+
+Compare paper formats, margins and skipped slots before printing sheets.
+
+Use **Save reading** below the workspace to record up to six results per tab. Name each run, filter unchanged rows or move the last column to the front as a new baseline. Deltas use rounded display values with matching units. Download the full table as an offline HTML report before leaving the page. The report contains your saved text and numbers, so check the contents before sharing. Reloading clears the in-memory notebook.
+
+![Comparison of two readings](docs/notebook.webp)
